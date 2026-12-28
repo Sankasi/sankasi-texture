@@ -78,7 +78,7 @@ fn summarize_error(error: &str) -> String {
 }
 
 /// Lines to append to a crash report, each starting with a line break; empty before the GPU started
-pub fn crash_report() -> String {
+pub fn incident_report() -> String {
     // A panic while this thread holds the record must not wait for itself
     match INCIDENT.try_lock() {
         Ok(incident) => incident.report(),
