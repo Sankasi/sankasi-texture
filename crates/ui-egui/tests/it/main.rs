@@ -48,7 +48,6 @@ mod fill_projection_rows;
 mod fill_support;
 mod fill_symmetry_rows;
 mod filter_picker;
-mod flatpak_updates;
 mod folder_properties;
 mod frame_selection;
 mod generator_bake_note;

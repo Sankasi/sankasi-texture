@@ -94,7 +94,7 @@ pub const CATALOG: &[Item] = &[
     it("File", "Close", "file.close", Some(texturecraft_engine::file_cmds::close_shortcut(cfg!(target_os = "macos")))),
     sep("File"),
     it("File", "Save", "file.save", Some("Ctrl+S")),
-    it("File", "Save As", "file.saveAs", None),
+    it("File", "Save As", "file.saveAs", Some("Ctrl+Shift+S")),
     sub("File", "More Save Options", "Save As Template", "ui.saveAsTemplate", None),
     sub("File", "More Save Options", "Save and Reduce File Size", "ui.saveReduced", None),
     sub("File", "More Save Options", "Save As Copy", "file.saveCopy", None),
