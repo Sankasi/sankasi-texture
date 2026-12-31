@@ -177,7 +177,7 @@ async fn live_with_the_app_closed_follows_the_saved_choice() {
     save_agent_settings(&dir, json!({"whenAppClosed": "error"}));
     let r = live(&dir, |_| true).command_list(Parameters(FilterParams::default())).await.unwrap();
     assert_eq!(r.is_error, Some(true), "{r:?}");
-    assert!(text(&r).contains("TextureCraft isn't running"), "{r:?}");
+    assert!(text(&r).contains("Texture isn't running"), "{r:?}");
 
     save_agent_settings(&dir, json!({"whenAppClosed": "headless"}));
     let r = live(&dir, |_| true).command_list(Parameters(FilterParams::default())).await.unwrap();
