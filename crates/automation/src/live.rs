@@ -44,7 +44,7 @@ pub struct LiveConfig {
     /// Whether the person lets agents use the open app, given the app's own consent saved in its
     /// settings folder ([`agents::allowed_now`]); tests replace it.
     pub allowed: fn(bool) -> bool,
-    /// The default agent folder for an empty folder setting (`Documents/ArtCraft/Agents/TextureCraft`);
+    /// The default agent folder for an empty folder setting (`Documents/ArtCraft/Agents/Texture`);
     /// tests replace it.
     pub default_folder: Option<PathBuf>,
 }

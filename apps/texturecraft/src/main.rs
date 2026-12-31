@@ -766,7 +766,9 @@ mod tests {
                 icon.width as usize - left - right
             };
             assert!(opaque_span(&dock) < dock.width as usize);
-            assert_eq!(opaque_span(&desktop), desktop.width as usize);
+            // The Sankasi icon art carries its own transparent margin, so the desktop icon
+            // keeps it; the macOS inset must still shrink the standalone icon further.
+            assert!(opaque_span(&desktop) > opaque_span(&dock), "the macOS inset must shrink the standalone icon");
         }
     }
 

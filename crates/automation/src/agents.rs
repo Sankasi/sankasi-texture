@@ -26,8 +26,8 @@ use crate::{AuthorizedWorkspace, AutomationError};
 
 /// The id the ArtCraft Launcher's app list names TextureCraft by (its catalog id).
 pub const LAUNCHER_APP_ID: &str = "texturecraft";
-/// The app's name in messages and its default agent folder (`Documents/ArtCraft/Agents/TextureCraft`).
-pub const APP_NAME: &str = "TextureCraft";
+/// The app's name in messages and its default agent folder (`Documents/ArtCraft/Agents/Texture`).
+pub const APP_NAME: &str = "Texture";
 /// The desktop app's file name beside the CLI (without `.exe`).
 pub const APP_EXE: &str = "texturecraft";
 /// The agent settings in the settings folder: `{"controlPort", "readRoot", "writeRoot",
@@ -57,9 +57,9 @@ pub fn settings_dir() -> Option<PathBuf> {
     std::env::var_os(DATA_DIR_ENV).filter(|v| !v.is_empty()).map(PathBuf::from).or_else(stable_settings_dir)
 }
 
-/// The folder eframe's `storage_dir("TextureCraft")` names, found without eframe: the roaming
-/// application data folder's `TextureCraft\data` on Windows, `Library/Application Support/TextureCraft`
-/// on macOS and the XDG data folder's `texturecraft` elsewhere.
+/// The folder eframe's `storage_dir("Texture")` names, found without eframe: the roaming
+/// application data folder's `Texture\data` on Windows, `Library/Application Support/Texture`
+/// on macOS and the XDG data folder's `texture` elsewhere.
 pub fn stable_settings_dir() -> Option<PathBuf> {
     let data = dirs::data_dir()?;
     Some(if cfg!(windows) {
