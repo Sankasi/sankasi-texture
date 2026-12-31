@@ -188,7 +188,7 @@ mod tests {
         assert_eq!(file.find(&CommandRef::new("file.open")).unwrap().shortcut, crate::keymap::parse("Ctrl+Comma"));
         assert!(bar.find(&CommandRef::new("ui.settings")).unwrap().shortcut.is_none());
         assert!(bar.find(&CommandRef::new("ui.quit")).unwrap().shortcut.is_none());
-        for id in ["ui.about", "ui.help.checkForUpdates", "ui.help.github", "ui.settings", "ui.quit"] {
+        for id in ["ui.about", "ui.settings", "ui.quit"] {
             assert!(application.children.iter().any(|n| matches!(n, Node::Item(item) if item.command.id == id)), "{id}");
             assert_eq!(bar.items().iter().filter(|item| item.command.id == id).count(), 1, "{id}");
         }

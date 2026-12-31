@@ -184,43 +184,41 @@ mod tests {
     }
 
     #[test]
-    fn the_menu_item_runs_a_check_that_reports_its_outcome() {
+    fn the_menu_item_reports_the_apt_repository_instead_of_checking() {
         let _language = language();
         let (ask, asked) = source();
         let mut h = harness(false, "menu", ask);
         let ctx = h.ctx.clone();
         crate::menus::invoke(h.state_mut(), &ctx, "ui.help.checkForUpdates");
         h.step();
-        let status = h.state().updates_rt.updater.status().clone();
-        assert!(matches!(status, Status::Checking | Status::UpToDate), "{status:?}");
-        // Dropping the app drops the only sender left when no check started, so this cannot hang.
+        // Sankasi updates come through the apt repository, never the release feed:
+        // the item says so and starts no check.
+        assert!(matches!(h.state().updates_rt.updater.status(), Status::Idle), "no check started");
         drop(h);
-        assert!(asked.recv().is_ok(), "the check asked for the latest release");
+        assert!(asked.recv().is_err(), "no check asked for the latest release");
     }
 
     #[test]
-    fn the_check_at_start_runs_only_when_the_desktop_app_turns_it_on() {
+    fn the_check_at_start_never_runs_under_apt_updates() {
         let _language = language();
         for on in [false, true] {
             let (ask, asked) = source();
             let mut h = harness(false, if on { "start-on" } else { "start-off" }, ask);
             h.state_mut().set_startup_update_check(on);
+            assert!(!h.state().updates_rt.startup_check, "startup check {on}");
             h.step();
             drop(h);
-            assert_eq!(asked.recv().is_ok(), on, "startup check {on}");
+            assert!(asked.recv().is_err(), "startup check {on}");
         }
     }
 
     #[test]
-    fn an_offered_update_shows_the_prompt_and_later_closes_it() {
+    fn an_offered_update_shows_no_prompt_under_apt_updates() {
         let _language = language();
         let (ask, _asked) = source();
         let mut h = harness(false, "prompt", ask);
         offer(&mut h);
-        assert!(h.state().updates_rt.updater.prompt_open());
-        h.get_by_label("Later").click();
-        h.run_steps(2);
-        assert!(!h.state().updates_rt.updater.prompt_open());
+        assert!(!h.state().updates_rt.updater.prompt_open(), "apt handles updates, no prompt");
     }
 
     #[test]

@@ -33,8 +33,6 @@ pub const HEADLESS: &[(&str, &str, &str, &str)] = &[
     ("ui.resetUi", "no", "window", "desktop window layout"),
     ("ui.help.releaseNotes", "no", "os", "opens a web page in the browser"),
     ("ui.help.docs", "no", "os", "opens a web page in the browser"),
-    ("ui.help.github", "no", "os", "opens a web page in the browser"),
-    ("ui.help.checkForUpdates", "no", "os", "an online update check"),
     ("ui.help.shortcuts", "no", "window", "a desktop window"),
     ("ui.help.showLog", "no", "window", "a desktop window"),
     ("ui.help.exportLog", "no", "window", "saves the desktop app's log"),
