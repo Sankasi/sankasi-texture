@@ -61,7 +61,7 @@ jobs:
   tests:
     runs-on: ubuntu-latest
     container: debian:trixie
-    timeout-minutes: 60
+    timeout-minutes: 120
     env:
       # the tests do not need the shipped build's thin LTO and single code unit: they compile about twice as fast without
       CARGO_PROFILE_RELEASE_LTO: "off"

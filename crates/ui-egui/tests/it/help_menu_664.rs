@@ -42,7 +42,7 @@ fn export_log_writes_every_line_with_time_and_level() {
 
     let text = std::fs::read_to_string(&file).expect("the log file was written");
     let lines: Vec<&str> = text.lines().collect();
-    assert!(lines[0].starts_with("TextureCraft log, exported "));
+    assert!(lines[0].starts_with("Texture log, exported "));
     let logged = h.state().session.log.entries();
     assert!(logged.len() >= 2);
     for (written, entry) in lines[1..].iter().zip(logged) {
