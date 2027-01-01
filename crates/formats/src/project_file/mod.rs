@@ -154,6 +154,9 @@ fn write_project_atomic(
         write_project(&mut file, project_file, progress)?;
         file.into_inner().map_err(|error| error.into_error())?.sync_all()?;
         std::fs::rename(&temporary_path, path)?;
+        // Flush the directory entry too, so a crash or power loss right after the rename
+        // cannot leave the old file (or no file) where the new one should be.
+        sync_parent_dir(path);
         Ok(())
     })();
 
@@ -162,6 +165,25 @@ fn write_project_atomic(
     }
 
     result
+}
+
+/// Best-effort flush of the directory holding `path`, so the rename that just landed
+/// survives a crash. Opening a directory as a file only works on Unix; elsewhere the
+/// file's own `sync_all` above is all the durability the platform offers.
+#[cfg(not(target_arch = "wasm32"))]
+fn sync_parent_dir(path: &std::path::Path) {
+    #[cfg(unix)]
+    {
+        if let Some(parent) = path.parent() {
+            if let Ok(dir) = std::fs::File::open(parent) {
+                let _ = dir.sync_all();
+            }
+        }
+    }
+    #[cfg(not(unix))]
+    {
+        let _ = path;
+    }
 }
 
 fn zip_err(e: zip::result::ZipError) -> FormatError {

@@ -198,6 +198,10 @@ fn save_and_load_through_files() {
     save_project(&path, &s.pf).unwrap();
     save_project(&path, &s.pf).unwrap(); // overwrite in place
     assert!(!dir.join("demo.tcraft.tmp").exists());
+    // A save leaves only the target behind: the temporary file beside it is renamed, not kept.
+    let leftovers: Vec<_> =
+        std::fs::read_dir(&dir).unwrap().filter_map(Result::ok).filter(|entry| entry.file_name().to_string_lossy().ends_with(".tmp")).collect();
+    assert!(leftovers.is_empty(), "temporary files left behind: {leftovers:?}");
     assert_same(&s.pf, &load_project(&path).unwrap());
     std::fs::remove_dir_all(&dir).unwrap();
 }

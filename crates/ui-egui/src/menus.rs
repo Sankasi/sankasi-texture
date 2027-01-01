@@ -149,9 +149,12 @@ pub const CATALOG: &[Item] = &[
     it("Viewport", "Enable Quick Mask", "viewport.quickMask", None),
     it("Viewport", "Edit Quick Mask", "viewport.quickMask.edit", None),
     it("Viewport", "Invert Quick Mask", "viewport.quickMask.invert", Some("I")),
+    it("Help", "Check for Updates", "ui.help.checkForUpdates", None),
     it("Help", "Release Notes", "ui.help.releaseNotes", None),
     it("Help", "Documentation", "ui.help.docs", None),
     it("Help", "Shortcuts List", "ui.help.shortcuts", None),
+    sep("Help"),
+    it("Help", "Report a Bug", "ui.help.bug", None),
     sep("Help"),
     it("Help", "Show Log", "ui.help.showLog", None),
     it("Help", "Export Log", "ui.help.exportLog", None),
@@ -419,6 +422,8 @@ pub fn invoke(app: &mut TextureCraftApp, ctx: &egui::Context, id: &str) {
         "ui.about" => crate::windows::open_about(app, ctx),
         #[cfg(not(target_arch = "wasm32"))]
         "ui.help.checkForUpdates" => crate::updates_ui::request_check(app, ctx),
+        #[cfg(target_arch = "wasm32")]
+        "ui.help.checkForUpdates" => app.toast(tr("Texture is updated through the Sankasi apt repository."), false),
         "ui.help.github" => ctx.open_url(egui::OpenUrl::new_tab("https://github.com/Sankasi/sankasi-texture")),
         "ui.help.website" => ctx.open_url(egui::OpenUrl::new_tab("https://github.com/Sankasi/sankasi-texture")),
         "ui.help.docs" => ctx.open_url(egui::OpenUrl::new_tab("https://github.com/Sankasi/sankasi-texture#readme")),
