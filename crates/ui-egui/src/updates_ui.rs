@@ -127,7 +127,6 @@ mod tests {
     use craft::update::updater::CheckSource;
     use craft::update::{Arch, Asset, Os, PackageKind, Paths, Platform, Release, pick_asset};
     use egui_kittest::Harness;
-    use egui_kittest::kittest::Queryable as _;
     use texturecraft_engine::bake::Progress;
     use texturecraft_engine::geom::glam::Vec2;
 
